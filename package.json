@@ -1,0 +1,36 @@
+{
+  "name": "sustainable-lifestyle-assistant",
+  "version": "1.0.0",
+  "description": "AI-powered sustainability coach with culturally-relevant recommendations",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "clean": "rm -rf frontend/dist backend/dist frontend/node_modules backend/node_modules node_modules",
+    "deploy:frontend": "cd frontend && vercel --prod",
+    "deploy:backend": "cd backend && gcloud run deploy sla-backend --source . --platform managed --region us-central1"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "sustainability",
+    "ai",
+    "react",
+    "nodejs",
+    "supabase",
+    "anthropic",
+    "qloo"
+  ],
+  "author": "SLA Team",
+  "license": "MIT"
+}
